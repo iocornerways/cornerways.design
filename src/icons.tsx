@@ -1,4 +1,5 @@
 import {
+  Activity,
   Bot,
   CalendarDays,
   CloudSun,
@@ -25,6 +26,7 @@ export const APP_ICONS: Record<AppKey, LucideIcon> = {
   food: UtensilsCrossed,
   notes: NotebookPen,
   finance: PiggyBank,
+  health: Activity,
   admin: Gauge,
   agent: Bot,
 };

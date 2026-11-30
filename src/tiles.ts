@@ -16,7 +16,7 @@ import { renderPanel, type Panel } from "./panel.ts";
 
 export { renderPanel, sparkPoints, type Board, type Panel, type PanelRow, type RainStrip, type Spark, type WeatherIcon } from "./panel.ts";
 
-/** The nine apps a household uses, in the homepage's order. */
+/** The ten apps a household uses, in the homepage's order. */
 export type TileKey = Exclude<AppKey, "admin" | "agent">;
 
 export interface AppTile {
@@ -117,6 +117,18 @@ export const TILES: readonly AppTile[] = [
       hero: { kind: "spark", points: [0.1, 0.2, 0.15, 0.35, 0.3, 0.5, 0.45, 0.65, 0.6, 0.8, 0.78, 0.92, 1] },
       headline: { label: "Net worth", value: "↑ Rising" },
       rows: [],
+    },
+  },
+  {
+    key: "health",
+    description: "A 12-week training plan, and a log of how it’s going.",
+    badge: "Our own household only",
+    preview: {
+      rows: [
+        { label: "Strength A", value: "Today", today: true },
+        { label: "Zone 2 ride", value: "Tomorrow" },
+        { label: "Pilates", value: "Thursday" },
+      ],
     },
   },
 ];

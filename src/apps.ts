@@ -5,7 +5,7 @@
  * is one entry.
  */
 
-export type AppKey = "home" | "calendar" | "todo" | "weather" | "trips" | "trains" | "food" | "notes" | "finance" | "admin" | "agent";
+export type AppKey = "home" | "calendar" | "todo" | "weather" | "trips" | "trains" | "food" | "notes" | "finance" | "health" | "admin" | "agent";
 
 export type LayoutMode = "workspace" | "reading";
 
@@ -43,6 +43,7 @@ export const APPS: readonly AppDefinition[] = [
   // Moving onto the family from countingthepennies.com (2026-10): finance.cornerways.io
   // redirects there until the cutover, test.finance.cornerways.io is already the real app.
   { key: "finance", name: "Finance", description: "Household finances and budgets to help us manage the pennies.", host: "finance.cornerways.io", devPort: 5184, accent: "#2f6b3a", mode: "workspace" },
+  { key: "health", name: "Health", description: "A 12-week training programme, and a log of the sessions, weight and sleep that go with it.", host: "health.cornerways.io", devPort: 5185, accent: "#0f766e", mode: "reading" },
 ];
 
 export const HUB_HOST = "cornerways.io";

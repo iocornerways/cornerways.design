@@ -3,6 +3,7 @@
  * tiles.ts): escaping, and each app's line icon as SVG markup.
  */
 import {
+  Activity,
   Bot,
   CalendarDays,
   CloudSun,
@@ -31,6 +32,7 @@ export const APP_ICON_NODES: Record<AppKey, IconNode> = {
   food: UtensilsCrossed,
   notes: NotebookPen,
   finance: PiggyBank,
+  health: Activity,
   admin: Gauge,
   agent: Bot,
 };
