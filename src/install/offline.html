@@ -23,24 +23,25 @@
          from the service worker with no connection, so it can't load the
          design stylesheet or the webfonts. */
       :root {
-        --canvas: #f6f4f0;
+        --canvas: #f4f4f3;
         --surface: #ffffff;
-        --border-soft: #e4e0d9;
-        --ink: #1f1d1a;
-        --muted: #5a5651;
-        --brand: #b4401e;
+        --border-soft: #e2e2e0;
+        --ink: #191a19;
+        --muted: #555755;
+        --brand: #1d5b43;
         --brand-ink: #ffffff;
-        --brand-hover: #a0381a;
-        --shadow-1: 0 1px 2px rgb(31 29 26 / 0.06);
+        --brand-hover: #164835;
+        --shadow-1: 0 1px 2px rgb(25 26 25 / 0.06);
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --canvas: #1a1816;
-        --surface: #262320;
-        --border-soft: #34302b;
-        --ink: #f1ede7;
-        --muted: #a69f96;
-        --brand-hover: #c44a25;
+        --canvas: #141514;
+        --surface: #1f201f;
+        --border-soft: #303230;
+        --ink: #eeefee;
+        --muted: #9fa19f;
+        --brand: #2a7558;
+        --brand-hover: #318665;
         --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
         color-scheme: dark;
       }
@@ -95,7 +96,7 @@
     <div class="wrap">
       <main class="card">
         <div class="brand">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 15V11C9.5 9.6193 10.6193 8.5 12 8.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 20.5V10.5A5.5 5.5 0 0 1 10.5 5H20.5" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.4" fill="currentColor"/></svg>
           <span>__CW_APP_NAME__</span>
         </div>
         <h1>You're offline</h1>

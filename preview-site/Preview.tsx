@@ -137,7 +137,7 @@ function Specimens({ theme, onTheme }: { theme: Theme; onTheme: (theme: Theme) =
       <div className="pv-stack">
         <div className="pv-card">
           <b>Saturday 3 October</b>
-          Nothing on the board for <span className="pv-today">today</span>. Brand terracotta marks today and the primary action; nothing else.
+          Nothing on the board for <span className="pv-today">today</span>. Brand green marks today and the primary action; nothing else.
         </div>
       </div>
       <div className="pv-swatches">

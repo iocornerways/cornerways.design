@@ -5,22 +5,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 <style>
 /* Layout: the shell itself. A full-bleed 56px header, then an 880px reading column, as the hub and Weather use.
-   Tokens are the real @cornerways/design values (tokens.css, v0.36.0). */
+   Tokens are the real @cornerways/design values (tokens.css, v0.38.0). */
 :root {
-  --canvas: #f6f4f0;
-  --header: #fbfaf8;
+  --canvas: #f4f4f3;
+  --header: #fafafa;
   --surface: #ffffff;
-  --border: #ddd9d2;
-  --border-soft: #ece9e3;
-  --ink: #1f1d1a;
-  --muted: #5a5651;
-  --brand: #b4401e;
+  --border: #d9d9d7;
+  --border-soft: #ebebe9;
+  --ink: #191a19;
+  --muted: #555755;
+  --brand: #1d5b43;
   --brand-ink: #ffffff;
-  --brand-text: #b4401e;
-  --brand-soft: color-mix(in srgb, #b4401e 10%, transparent);
-  --track: #ece9e3;
-  --shadow-1: 0 1px 2px rgb(31 29 26 / 0.06);
-  --focus: 0 0 0 3px color-mix(in srgb, #b4401e 28%, transparent);
+  --brand-text: #1d5b43;
+  --brand-soft: color-mix(in srgb, #1d5b43 12%, transparent);
+  --track: #ebebe9;
+  --shadow-1: 0 1px 2px rgb(25 26 25 / 0.06);
+  --focus: 0 0 0 3px color-mix(in srgb, #1d5b43 30%, transparent);
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Source Serif 4", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -29,15 +29,15 @@
 @media (min-width: 640px) { :root { --gutter: 24px; } }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --canvas: #1a1816; --header: #201d1a; --surface: #262320; --border: #3b3630; --border-soft: #2d2a26;
-    --ink: #f1ede7; --muted: #a69f96; --brand-text: #e58a66; --track: #2d2a26;
+    --canvas: #141514; --header: #191a19; --surface: #1f201f; --border: #393b39; --border-soft: #272827;
+    --ink: #eeefee; --muted: #9fa19f; --brand: #2a7558; --brand-text: #7fcaa8; --track: #272827;
     --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --canvas: #1a1816; --header: #201d1a; --surface: #262320; --border: #3b3630; --border-soft: #2d2a26;
-  --ink: #f1ede7; --muted: #a69f96; --brand-text: #e58a66; --track: #2d2a26;
+  --canvas: #141514; --header: #191a19; --surface: #1f201f; --border: #393b39; --border-soft: #272827;
+  --ink: #eeefee; --muted: #9fa19f; --brand: #2a7558; --brand-text: #7fcaa8; --track: #272827;
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
@@ -136,16 +136,16 @@ footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--bor
 
 <header class="hdr">
   <div class="hdr-in gut">
-    <svg class="mark" viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 15V11C9.5 9.6193 10.6193 8.5 12 8.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg class="mark" viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 20.5V10.5A5.5 5.5 0 0 1 10.5 5H20.5" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.4" fill="currentColor"/></svg>
     <span class="word">Cornerways</span><span class="slash">/</span><span class="app">Style guide</span>
-    <span class="sp"></span><span class="rev">Rev C · 24 Oct 2026</span>
+    <span class="sp"></span><span class="rev">Rev D · 29 Dec 2026</span>
   </div>
 </header>
 
 <main class="reading gut">
   <div class="intro">
     <h1>How every Cornerways site looks and behaves</h1>
-    <p>The rules are short because the shell is built once, in <strong><code>@cornerways/design</code></strong> (v0.36.0), and imported by every app. This page is drawn with the package's own tokens and sizes.</p>
+    <p>The rules are short because the shell is built once, in <strong><code>@cornerways/design</code></strong> (v0.38.0), and imported by every app. This page is drawn with the package's own tokens and sizes.</p>
     <p>The package README has the component API, and <code>npm run preview</code> shows every component in both themes. Source: <code>cornerways.design/docs/style-guide.md</code>.</p>
   </div>
 
@@ -154,7 +154,7 @@ footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--bor
     <h2>One product, neutral first, big on phones</h2>
     <ul>
       <li><strong>One product.</strong> Every app wears the same header, controls and footer from the shared shell. Don't copy shell code into an app; bump the package tag instead.</li>
-      <li><strong>Neutral first.</strong> Canvas and surfaces are warm neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.</li>
+      <li><strong>Neutral first.</strong> Canvas and surfaces are plain neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.</li>
       <li><strong>Big and simple on phones.</strong> Controls are 40px tall with room between them. When a layout doesn't shrink well, build a separate phone layout (Calendar's month view) rather than squeeze the desktop one. Split long pages rather than densify them.</li>
       <li><strong>Change the look, not the behaviour.</strong> Style work doesn't change what a page does. Note bugs you find; fix them separately.</li>
     </ul>
@@ -193,10 +193,10 @@ footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--bor
 
   <section id="colour">
     <div class="eyebrow">Colour</div>
-    <h2>Warm neutrals, one brand colour, an accent per app</h2>
-    <div class="rule"><strong>Terracotta <code>#B4401E</code></strong> is only for primary actions, "today" and the active tab, with one primary button per page. Each app's accent is only for that app's icon and its data (chart lines, categories), never for chrome. Member colours come from the hub and are the same in every app.</div>
+    <h2>Plain neutrals, one brand colour, an accent per app</h2>
+    <div class="rule"><strong>Bottle green <code>#1D5B43</code></strong> is only for primary actions, "today" and the active tab, with one primary button per page. Each app's accent is only for that app's icon and its data (chart lines, categories), never for chrome. Member colours come from the hub and are the same in every app.</div>
     <div class="swatches" id="accents">
-      <div class="sw"><span class="chip" style="background:#b4401e"></span><div><b>Brand</b><span>#b4401e</span></div></div>
+      <div class="sw"><span class="chip" style="background:#1d5b43"></span><div><b>Brand</b><span>#1d5b43</span></div></div>
       <div class="sw"><span class="chip" style="background:#3f6b4f"></span><div><b>Home</b><span>#3f6b4f</span></div></div>
       <div class="sw"><span class="chip" style="background:#7a4e9e"></span><div><b>Calendar</b><span>#7a4e9e</span></div></div>
       <div class="sw"><span class="chip" style="background:#8a6a12"></span><div><b>Todo</b><span>#8a6a12</span></div></div>
@@ -206,6 +206,7 @@ footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--bor
       <div class="sw"><span class="chip" style="background:#a33a2a"></span><div><b>Food</b><span>#a33a2a</span></div></div>
       <div class="sw"><span class="chip" style="background:#8c3f68"></span><div><b>Notebook</b><span>#8c3f68</span></div></div>
       <div class="sw"><span class="chip" style="background:#2f6b3a"></span><div><b>Finance</b><span>#2f6b3a</span></div></div>
+      <div class="sw"><span class="chip" style="background:#0f766e"></span><div><b>Health</b><span>#0f766e</span></div></div>
       <div class="sw"><span class="chip" style="background:#4a5560"></span><div><b>Mission Control</b><span>#4a5560</span></div></div>
     </div>
     <p class="cap">Tokens: <code>--cw-canvas</code>, <code>--cw-surface</code>, <code>--cw-border</code>, <code>--cw-ink</code>, <code>--cw-muted</code>, <code>--cw-brand</code>, <code>--cw-accent-&lt;app&gt;</code>. Every colour has a light and a dark value.</p>
@@ -305,7 +306,7 @@ footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--bor
     </ol>
   </section>
 
-  <footer><span>cornerways / style-guide / rev C / 2026-10-24</span><span>Source: <code>cornerways.design/docs/style-guide.md</code></span></footer>
+  <footer><span>cornerways / style-guide / rev D / 2026-12-29</span><span>Source: <code>cornerways.design/docs/style-guide.md</code></span></footer>
 </main>
 
 <script>

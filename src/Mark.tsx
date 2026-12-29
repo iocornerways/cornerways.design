@@ -1,9 +1,13 @@
-/** The Cornerways mark: a rounded square with the corner bracket, in currentColor. */
+/**
+ * The Cornerways mark: a bold corner in the brand colour with the home, a dot
+ * in currentColor, tucked inside it. The app icons use the same idea: the
+ * corner top-left, the app's picture where the dot is.
+ */
 export function Mark({ size = 26 }: { size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" aria-hidden="true">
-      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M9.5 15V11C9.5 9.6193 10.6193 8.5 12 8.5H15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M5 20.5V10.5A5.5 5.5 0 0 1 10.5 5H20.5" stroke="var(--cw-brand, #1d5b43)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="15.5" cy="15.5" r="3.4" fill="currentColor" />
     </svg>
   );
 }

@@ -12,8 +12,8 @@ import type { Theme } from "./theme.ts";
 export type ResolvedTheme = "light" | "dark";
 
 const THEME_COLOR: Record<ResolvedTheme, string> = {
-  light: "#f6f4f0",
-  dark: "#1a1816",
+  light: "#f4f4f3",
+  dark: "#141514",
 };
 
 function systemTheme(): ResolvedTheme {

@@ -1,21 +1,21 @@
 # Cornerways Style Guide
 
-**Current — Rev C, 2026-10-24**
+**Current — Rev D, 2026-12-29**
 
-How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.36.0), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
+How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.38.0), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
 
 > Visual copy: [Claude artifact AEbjBUxc](https://claude.ai/artifact/AEbjBUxcKrJu8ABMRbmraf) (source: `docs/style-guide.html`). Update both when the guide changes.
 
 ## 01 — Principles
 
 - **One product.** Every app wears the same header, controls and footer from the shared shell. Don't copy shell code into an app; bump the package tag instead.
-- **Neutral first.** Canvas and surfaces are warm neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.
+- **Neutral first.** Canvas and surfaces are plain neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.
 - **Big and simple on phones.** Controls are 40px tall with room between them. When a layout doesn't shrink well, build a separate phone layout (Calendar's month view) rather than squeeze the desktop one. Split long pages rather than densify them.
 - **Change the look, not the behaviour.** Style work doesn't change what a page does. Note bugs you find; fix them separately.
 
 ## 02 — Layout
 
-The header is always full-bleed: mark and wordmark on the left (linking to the hub), then `/` and the app name, which opens the app switcher. Page actions and the account menu are on the right. Pages line up with the header's gutter: **24px, or 16px below 640px**.
+The header is always full-bleed: the mark (a bold corner in the brand colour with a dot, the home, inside it) and wordmark on the left (linking to the hub), then `/` and the app name, which opens the app switcher. Page actions and the account menu are on the right. Pages line up with the header's gutter: **24px, or 16px below 640px**.
 
 | Mode | Width | Apps |
 |---|---|---|
@@ -36,8 +36,8 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 
 | Use | Token | Rule |
 |---|---|---|
-| Canvas, surfaces, borders, text | `--cw-canvas`, `--cw-surface`, `--cw-border`, `--cw-ink`, `--cw-muted` | Warm neutrals, light and dark sets |
-| Brand | `--cw-brand` (terracotta `#B4401E`) | Only for primary actions, "today" and the active tab. One primary button per page |
+| Canvas, surfaces, borders, text | `--cw-canvas`, `--cw-surface`, `--cw-border`, `--cw-ink`, `--cw-muted` | Plain neutrals with no colour cast, light and dark sets |
+| Brand | `--cw-brand` (bottle green `#1D5B43`; `#2A7558` in dark) | Only for the mark, primary actions, "today" and the active tab. One primary button per page |
 | App accents | `--cw-accent-<app>` | Only for that app's icon and its data (chart lines, calendar categories). Never for chrome |
 | Member colours | From the hub | Owned by the hub and the same in every app; never computed locally |
 
@@ -52,6 +52,7 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 | Food | `#a33a2a` |
 | Notebook | `#8c3f68` |
 | Finance | `#2f6b3a` |
+| Health | `#0f766e` |
 | Mission Control | `#4a5560` |
 
 ## 04 — Type and icons
@@ -67,7 +68,7 @@ All from `@cornerways/design`. Use these before writing your own.
 |---|---|
 | `<Header>` | Every page. App switcher, page-actions slot, account menu |
 | `<Toolbar>` | The 60px row under the header: children on the left, `end` on the right |
-| `<Button>` | `primary` (terracotta, one per page), `secondary` (bordered, the default), `ghost` (quiet) |
+| `<Button>` | `primary` (bottle green, one per page), `secondary` (bordered, the default), `ghost` (quiet) |
 | `<IconButton>` | 40×40; `active` for a toggle that is on |
 | `<Pill>` | A fully rounded filter toggle, with an optional colour dot |
 | `<Segmented>` / `<SegmentedMulti>` | Pick one view / switch several filters on |
@@ -110,4 +111,4 @@ Each app asks for what it needs the first time someone opens it, never in one bi
 3. Deploy the hub first, then the apps.
 
 ---
-cornerways / style-guide / rev C / 2026-10-24
+cornerways / style-guide / rev D / 2026-12-29
