@@ -72,6 +72,9 @@
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1;
+  /* Zilla Slab's baseline sits low in its line box: lifts the word 1px so it
+     shares a baseline with the slash and the app name beside it. */
+  padding-bottom: 2px;
 }
 
 .cw-crumb-sep {
@@ -86,7 +89,8 @@
   align-items: center;
   gap: 4px;
   height: var(--cw-control-h);
-  padding: 0 6px 0 8px;
+  /* 2px on top drops the name 1px, onto the wordmark's baseline. */
+  padding: 2px 6px 0 8px;
   border: 1px solid transparent;
   border-radius: var(--cw-radius-control);
   background: transparent;
