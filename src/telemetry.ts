@@ -263,7 +263,7 @@ async function readActor(c: Context<any>, options: TelemetryOptions): Promise<Ac
  * app has either refused the request (signed out, or sent from another
  * site: left as it is, and not counted) or found no route for it.
  */
-async function recordView(c: Context<any>, options: TelemetryOptions): Promise<void> {
+async function recordView(c: Context<any>, options: TelemetryOptions, body: string): Promise<void> {
   const status = c.res?.status ?? 0;
   if (status === 401 || status === 403) return;
   const actor = await readActor(c, options);
@@ -271,7 +271,7 @@ async function recordView(c: Context<any>, options: TelemetryOptions): Promise<v
   if (actor || (options.publicViews && !isSelfDeclaredBot(userAgent))) {
     let report: { p?: unknown; r?: unknown } = {};
     try {
-      report = JSON.parse((await c.req.text()).slice(0, 1024)) as { p?: unknown; r?: unknown };
+      report = JSON.parse(body.slice(0, 1024)) as { p?: unknown; r?: unknown };
     } catch {
       report = {};
     }
@@ -337,10 +337,10 @@ function logActivity(c: Context<any>, options: TelemetryOptions, actor: Actor, p
   }
 }
 
-async function recordRequest(c: Context<any>, options: TelemetryOptions, started: number): Promise<void> {
+async function recordRequest(c: Context<any>, options: TelemetryOptions, started: number, viewReport: string | null): Promise<void> {
   const pathname = new URL(c.req.url).pathname;
   if (pathname === VIEW_PATH) {
-    if (c.req.method === "POST") await recordView(c, options);
+    if (viewReport !== null) await recordView(c, options, viewReport);
     return;
   }
   const isApi = pathname.startsWith("/api/");
@@ -396,10 +396,20 @@ export function telemetry(options: TelemetryOptions): MiddlewareHandler<any> {
   return async (c, next) => {
     if (options.skip?.(c)) return next();
     const started = Date.now();
+    // A page-view report is read from a copy before the app sees the request:
+    // with no route for it, an app's catch-all hands the request, body and
+    // all, to its static assets, and there'd be nothing left to read after.
+    const isView = c.req.method === "POST" && c.req.path === VIEW_PATH;
+    const viewReport = isView
+      ? await c.req.raw
+          .clone()
+          .text()
+          .catch(() => "")
+      : null;
     try {
       await next();
     } finally {
-      await recordRequest(c, options, started).catch((err) => console.warn("telemetry: recording failed", err));
+      await recordRequest(c, options, started, viewReport).catch((err) => console.warn("telemetry: recording failed", err));
     }
   };
 }
