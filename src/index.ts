@@ -12,6 +12,7 @@ export type { EmptyStateProps, FirstRunAction, FirstRunCardProps, PlacePickerPro
 export type { FirstRunState, FirstRunSteps, PlaceLocation } from "./first-run.ts";
 export type { FeedbackDialogProps } from "./FeedbackDialog.tsx";
 export { installErrorBuffer, recentErrors } from "./feedback.ts";
+export { installPageViews } from "./pageViews.ts";
 export type { RecentError } from "./feedback.ts";
 export { Button, Footer, IconButton, Pill, Segmented, SegmentedMulti, Toolbar, ToolbarDivider } from "./controls.tsx";
 export type { SegmentedOption } from "./controls.tsx";

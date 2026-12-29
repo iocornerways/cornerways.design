@@ -15,13 +15,16 @@
  *
  *   blob1  app          "todo", "hub", ...
  *   blob2  env          "production" | "test" | "development"
- *   blob3  kind         "request" | "page" | "event" | "cron"
+ *   blob3  kind         "request" | "page" | "view" | "event" | "cron"
  *   blob4  feature      "items", "lists", "auth", ... (first path segment after /api/), or the event's prefix
- *   blob5  name         "PATCH /api/items/:id" for requests, "item.created" for events
+ *   blob5  name         "PATCH /api/items/:id" for requests, "item.created" for events,
+ *                       "/recipes/:id" for views
  *   blob6  householdId  "" when signed out
  *   blob7  actorId      mem_… or dev_…, "" when signed out
  *   blob8  actorKind    "member" | "device" | "anon"
  *   blob9  statusClass  "2xx" | "3xx" | "4xx" | "5xx" ("" for events)
+ *   blob10 referrer     the site that linked here, host only ("" unless a signed-out view)
+ *   blob11 country      two letters ("" unless a signed-out view)
  *   double1 latencyMs
  *   double2 status      HTTP status (0 for events)
  *   index1 householdId, or "anon" (the sampling key)
@@ -37,13 +40,39 @@ export interface EventsDataset {
 export type Actor = { householdId: string; memberId: string };
 
 export type TrackPoint = {
-  kind: "request" | "page" | "event" | "cron";
+  kind: "request" | "page" | "view" | "event" | "cron";
   feature: string;
   name: string;
   actor?: Actor | null;
   status?: number;
   latencyMs?: number;
+  referrer?: string;
+  country?: string;
 };
+
+/**
+ * One line of the activity log: a member changing something, or an agent
+ * calling a tool. The action and the ids it touched, never what was written.
+ */
+export type ActivityEntry = {
+  app: string;
+  householdId: string;
+  actorId: string;
+  via: "web" | "agent";
+  /** "PATCH /api/items/:id" for a member's change, "tool.todo_add_items" for an agent's call. */
+  action: string;
+  /** The ids in the address or the call, as "name=value" pairs; "" when there are none. */
+  targetIds: string;
+  status: number;
+  durationMs: number;
+  /** The agent's client name, for agent calls. */
+  client?: string;
+};
+
+/** The hub's HouseholdService, or anything else that keeps the activity log. */
+export interface ActivitySink {
+  recordActivity(entry: ActivityEntry): Promise<unknown>;
+}
 
 export type TelemetryOptions = {
   /** Short app key, matching APPS in apps.ts where there is one ("hub" for cornerways.io). */
@@ -69,6 +98,25 @@ export type TelemetryOptions = {
    * or script are dropped. "all" records every signed-out request.
    */
   anonymous?: "useful" | "all";
+  /**
+   * Where a member's changes are logged: every signed-in request that isn't
+   * a read (POST, PUT, PATCH, DELETE) that reached a real route, with its
+   * outcome. Apps pass their HOUSEHOLD binding. Left out, nothing is logged.
+   */
+  activity?: (c: Context<any>) => ActivitySink | undefined;
+  /**
+   * Names for the requests worth counting as a feature being used, by method
+   * and route pattern: { "POST /api/recipes": "recipe.created" }. A request
+   * to one of these that succeeds also writes that event, so Mission Control
+   * can show "recipes created" without each handler saying so. Dotted, past
+   * tense, as trackEvent takes.
+   */
+  events?: Record<string, string>;
+  /**
+   * Whether signed-out page views are counted (see VIEW_PATH). Only the hub
+   * sets this, for its public pages; in the apps a view needs a session.
+   */
+  publicViews?: boolean;
 };
 
 function actorKind(actor: Actor | null | undefined): "member" | "device" | "anon" {
@@ -96,6 +144,8 @@ export function track(dataset: EventsDataset | undefined, app: string, env: stri
         actor?.memberId ?? "",
         actorKind(actor),
         statusClass(point.status),
+        point.referrer ?? "",
+        point.country ?? "",
       ],
       doubles: [point.latencyMs ?? 0, point.status ?? 0],
       indexes: [actor?.householdId || "anon"],
@@ -164,17 +214,139 @@ function featureFor(pathname: string): string {
   return parts[0] === "api" ? (parts[1] ?? "api") : "page";
 }
 
+/**
+ * Where the browser reports a page view (installPageViews in the package
+ * root). No app registers this route: the telemetry middleware answers it
+ * itself, after the app's own sign-in and origin checks have run.
+ */
+export const VIEW_PATH = "/api/telemetry/view";
+
+const DATE_SEGMENT = /^\d{4}-\d{2}(-\d{2})?$/;
+const WORD_SEGMENT = /^[a-z][a-z-]{0,23}$/;
+
+/**
+ * "/recipes/8417f848/cook" → "/recipes/:id/cook". Only short lowercase
+ * words survive; anything else in an address (an id, a share token, a
+ * search) becomes ":id", and a date ":date", so a view says which screen
+ * was opened and never which recipe, note or trip.
+ */
+export function normalisePath(pathname: string): string {
+  const parts = pathname.split("?")[0]!.split("#")[0]!.split("/").filter(Boolean).slice(0, 6);
+  const out = parts.map((part) => (DATE_SEGMENT.test(part) ? ":date" : WORD_SEGMENT.test(part) ? part : ":id"));
+  return `/${out.join("/")}`;
+}
+
+/** "https://news.example.com/item?id=1" → "news.example.com"; "" for our own sites or anything unreadable. */
+export function referrerHost(referrer: unknown, ownHost: string): string {
+  if (typeof referrer !== "string" || !referrer) return "";
+  try {
+    const host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, "");
+    const own = ownHost.toLowerCase().split(":")[0]!;
+    const family = own.split(".").slice(-2).join(".");
+    if (!host || host === own || host === family || host.endsWith(`.${family}`)) return "";
+    return /^[a-z0-9.-]{1,80}$/.test(host) ? host : "";
+  } catch {
+    return "";
+  }
+}
+
+async function readActor(c: Context<any>, options: TelemetryOptions): Promise<Actor | null> {
+  try {
+    return (await options.actor(c)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Answers a page-view report. Nothing else handles VIEW_PATH, so by now the
+ * app has either refused the request (signed out, or sent from another
+ * site: left as it is, and not counted) or found no route for it.
+ */
+async function recordView(c: Context<any>, options: TelemetryOptions): Promise<void> {
+  const status = c.res?.status ?? 0;
+  if (status === 401 || status === 403) return;
+  const actor = await readActor(c, options);
+  const userAgent = c.req.header("user-agent");
+  if (actor || (options.publicViews && !isSelfDeclaredBot(userAgent))) {
+    let report: { p?: unknown; r?: unknown } = {};
+    try {
+      report = JSON.parse((await c.req.text()).slice(0, 1024)) as { p?: unknown; r?: unknown };
+    } catch {
+      report = {};
+    }
+    if (typeof report.p === "string" && report.p.startsWith("/")) {
+      const host = c.req.header("host") ?? new URL(c.req.url).host;
+      const cf = (c.req.raw as Request & { cf?: { country?: unknown } }).cf;
+      track(options.dataset(c), options.app, options.environment(c), {
+        kind: "view",
+        feature: "view",
+        name: normalisePath(report.p),
+        actor,
+        status: 200,
+        // Where a visitor came from is only kept for signed-out views of
+        // public pages; a member's views say which screen and nothing else.
+        referrer: actor ? "" : referrerHost(report.r, host),
+        country: !actor && typeof cf?.country === "string" && /^[A-Z]{2}$/.test(cf.country) ? cf.country : "",
+      });
+    }
+  }
+  c.res = undefined;
+  c.res = new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
+const READ_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+const ID_VALUE = /^[A-Za-z0-9_.:-]{1,80}$/;
+
+/** { id: "abc", listId: "l1" } → "id=abc listId=l1"; values that aren't plain ids are left out. */
+export function targetIds(params: Record<string, unknown>): string {
+  return Object.entries(params)
+    .filter(([key, value]) => typeof value === "string" && ID_VALUE.test(value) && /^[A-Za-z]{1,24}$/.test(key))
+    .slice(0, 6)
+    .map(([key, value]) => `${key}=${value as string}`)
+    .join(" ");
+}
+
+function logActivity(c: Context<any>, options: TelemetryOptions, actor: Actor, pattern: string, status: number, started: number): void {
+  const sink = options.activity?.(c);
+  if (!sink) return;
+  let params: Record<string, unknown> = {};
+  try {
+    params = c.req.param() as Record<string, unknown>;
+  } catch {
+    params = {};
+  }
+  const write = Promise.resolve()
+    .then(() =>
+      sink.recordActivity({
+        app: options.app,
+        householdId: actor.householdId,
+        actorId: actor.memberId,
+        via: "web",
+        action: `${c.req.method} ${pattern}`,
+        targetIds: targetIds(params),
+        status,
+        durationMs: Date.now() - started,
+      }),
+    )
+    .catch((err) => console.warn("telemetry: activity not recorded", err));
+  try {
+    c.executionCtx.waitUntil(write);
+  } catch {
+    // No execution context (a test): the write is already on its way.
+  }
+}
+
 async function recordRequest(c: Context<any>, options: TelemetryOptions, started: number): Promise<void> {
   const pathname = new URL(c.req.url).pathname;
+  if (pathname === VIEW_PATH) {
+    if (c.req.method === "POST") await recordView(c, options);
+    return;
+  }
   const isApi = pathname.startsWith("/api/");
   const isPage = !isApi && c.req.method === "GET" && (c.req.header("accept") ?? "").includes("text/html");
   if (isApi || isPage) {
-    let actor: Actor | null | undefined = null;
-    try {
-      actor = await options.actor(c);
-    } catch {
-      actor = null;
-    }
+    const actor = await readActor(c, options);
     // The pattern the responding route was registered under, so
     // /api/items/abc and /api/items/xyz count as one route. A request
     // only the catch-all answered (a bot probing /api/.env, a typo) is
@@ -203,13 +375,22 @@ async function recordRequest(c: Context<any>, options: TelemetryOptions, started
       status,
       latencyMs: Date.now() - started,
     });
+    const event = isApi ? options.events?.[`${c.req.method} ${pattern}`] : undefined;
+    if (event && status >= 200 && status < 300) trackEvent(options.dataset(c), options.app, options.environment(c), event, actor);
+    // A member's change that reached a real route goes in the activity log
+    // too, whatever its outcome. Devices (a kitchen tablet) are left out.
+    if (isApi && actor && actorKind(actor) === "member" && !READ_METHODS.has(c.req.method) && pattern !== "(unmatched)") {
+      logActivity(c, options, actor, pattern, status, started);
+    }
   }
 }
 
 /**
  * Hono middleware: one data point per API request (kind "request") and per
  * HTML page load (kind "page"). Static assets, icons and manifests are
- * skipped. Mount it first so latency covers auth too.
+ * skipped. It also answers the browser's page-view reports (kind "view",
+ * see VIEW_PATH) and, given `activity`, logs members' changes. Mount it
+ * first so latency covers auth too.
  */
 export function telemetry(options: TelemetryOptions): MiddlewareHandler<any> {
   return async (c, next) => {
