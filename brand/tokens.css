@@ -1,0 +1,22 @@
+/* Cornerways brand tokens */
+:root {
+ --cw-primary: #195640;
+ --cw-primary-hover: #124332;
+ --cw-text: #202420;
+ --cw-background: #F6F5F0;
+ --cw-surface: #FFFFFF;
+ --cw-border: #DDE4DF;
+ --cw-muted: #647267;
+ --cw-on-primary: #FFFFFF;
+ --cw-font: Inter, system-ui, sans-serif;
+}
+[data-theme="dark"] {
+ --cw-primary: #8BC5A8;
+ --cw-primary-hover: #A4D5BC;
+ --cw-text: #F6F5F0;
+ --cw-background: #18221E;
+ --cw-surface: #24312B;
+ --cw-border: #3D5147;
+ --cw-muted: #A6B8AC;
+ --cw-on-primary: #18221E;
+}

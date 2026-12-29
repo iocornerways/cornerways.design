@@ -14,23 +14,30 @@
 
 :root,
 [data-cw-theme="light"] {
-  /* Neutral canvas and surfaces */
-  --cw-canvas: #f4f4f3;
-  --cw-header-surface: #fafafa;
+  /* Warm neutral canvas and surfaces. Values map from the brand kit's
+     tokens.css (brand/tokens.css): background → canvas, text → ink,
+     primary → brand, on-primary → brand-ink. */
+  --cw-canvas: #f6f5f0;
+  --cw-header-surface: #fbfaf7;
   --cw-surface: #ffffff;
   --cw-surface-raised: #ffffff;
-  --cw-border: #d9d9d7;
-  --cw-border-soft: #e2e2e0;
-  --cw-border-softer: #ebebe9;
-  --cw-ink: #191a19;
-  --cw-muted: #555755;
+  --cw-border: #dde4df;
+  --cw-border-soft: #e6ebe7;
+  --cw-border-softer: #eef1ee;
+  --cw-ink: #202420;
+  --cw-muted: #647267;
 
-  /* Brand accent (bottle green): primary actions, "today", the active tab, the mark */
-  --cw-brand: #1d5b43;
+  /* Brand accent (forest green): primary actions, "today", the active tab, the mark */
+  --cw-brand: #195640;
   --cw-brand-ink: #ffffff;
-  --cw-brand-text: #1d5b43;
+  --cw-brand-text: #195640;
   --cw-brand-soft: color-mix(in srgb, var(--cw-brand) 12%, transparent);
-  --cw-brand-hover: #164835;
+  --cw-brand-hover: #124332;
+
+  /* The logo's own two colours, from the brand kit (brand/). Kept apart from
+     the brand tokens so the artwork never drifts if those are tuned. */
+  --cw-logo-mark: #195640;
+  --cw-logo-text: #202420;
 
   /* Per-app accents: only for the app's icon and its data */
   --cw-accent-home: #3f6b4f;
@@ -46,9 +53,9 @@
   --cw-accent-admin: #4a5560;
 
   /* Elevation */
-  --cw-shadow-1: 0 1px 2px rgb(25 26 25 / 0.06);
-  --cw-shadow-2: 0 8px 24px rgb(25 26 25 / 0.12);
-  --cw-shadow-3: 0 16px 40px rgb(25 26 25 / 0.16);
+  --cw-shadow-1: 0 1px 2px rgb(32 36 32 / 0.06);
+  --cw-shadow-2: 0 8px 24px rgb(32 36 32 / 0.12);
+  --cw-shadow-3: 0 16px 40px rgb(32 36 32 / 0.16);
   --cw-focus-ring: 0 0 0 3px color-mix(in srgb, var(--cw-brand) 30%, transparent);
 }
 
@@ -85,25 +92,34 @@
 :root[data-theme="dark"],
 :root.dark,
 [data-cw-theme="dark"] {
-  --cw-canvas: #141514;
-  --cw-header-surface: #191a19;
-  --cw-surface: #1f201f;
-  --cw-surface-raised: #272827;
-  --cw-border: #393b39;
-  --cw-border-soft: #303230;
-  --cw-border-softer: #272827;
-  --cw-ink: #eeefee;
-  --cw-muted: #9fa19f;
+  --cw-canvas: #18221e;
+  --cw-header-surface: #1c2823;
+  --cw-surface: #24312b;
+  --cw-surface-raised: #2b3a33;
+  --cw-border: #3d5147;
+  --cw-border-soft: #33453c;
+  --cw-border-softer: #2b3a33;
+  --cw-ink: #f6f5f0;
+  --cw-muted: #a6b8ac;
 
-  --cw-brand: #2a7558;
-  --cw-brand-ink: #ffffff;
-  --cw-brand-text: #7fcaa8;
-  --cw-brand-hover: #318665;
+  --cw-brand: #8bc5a8;
+  --cw-brand-ink: #18221e;
+  --cw-brand-text: #8bc5a8;
+  --cw-brand-hover: #a4d5bc;
   /* Restated so they mix from this theme's brand, not the light one's. */
   --cw-brand-soft: color-mix(in srgb, var(--cw-brand) 12%, transparent);
   --cw-focus-ring: 0 0 0 3px color-mix(in srgb, var(--cw-brand) 30%, transparent);
 
+  --cw-logo-mark: #8bc5a8;
+  --cw-logo-text: #f6f5f0;
+
   --cw-shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
   --cw-shadow-2: 0 8px 24px rgb(0 0 0 / 0.45);
   --cw-shadow-3: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+
+/* The white logo, for forest green surfaces (the kit's logo-white.svg). */
+.cw-logo--white {
+  --cw-logo-mark: #ffffff;
+  --cw-logo-text: #ffffff;
 }

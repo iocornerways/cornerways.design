@@ -1,6 +1,6 @@
 import { Bell, CalendarPlus, Download, Plus, SlidersHorizontal, Users } from "lucide-react";
 import { useState } from "react";
-import { APPS, Button, EmptyState, Field, FirstRunCard, Footer, Header, ICON_STROKE, IconButton, Pill, PlacePicker, Reading, Segmented, Toolbar, ToolbarDivider, type Theme } from "../src/index.ts";
+import { APPS, Button, EmptyState, Field, FirstRunCard, Footer, Header, ICON_STROKE, Logo, Mark, IconButton, Pill, PlacePicker, Reading, Segmented, Toolbar, ToolbarDivider, type Theme } from "../src/index.ts";
 
 /** A picture made of the shared .v-* pieces, as an app's signed-out page builds its story pictures. */
 const OCCASIONS_PICTURE = `<ul class="v-list">
@@ -96,6 +96,16 @@ function Specimens({ theme, onTheme }: { theme: Theme; onTheme: (theme: Theme) =
       <h2>Header — the hub</h2>
       <Header app={null} hostname={hostname} />
 
+      <h2>Logo and mark — the brand kit's artwork</h2>
+      <div className="pv-row">
+        <Logo label="Cornerways" />
+        <Mark label="Cornerways" />
+        <span className="pv-forest">
+          <Logo variant="white" label="Cornerways" />
+          <Mark variant="white" label="Cornerways" />
+        </span>
+      </div>
+
       <h2>Buttons</h2>
       <div className="pv-row">
         <Button variant="primary" icon={<CalendarPlus size={18} strokeWidth={ICON_STROKE} />}>
@@ -137,7 +147,7 @@ function Specimens({ theme, onTheme }: { theme: Theme; onTheme: (theme: Theme) =
       <div className="pv-stack">
         <div className="pv-card">
           <b>Saturday 3 October</b>
-          Nothing on the board for <span className="pv-today">today</span>. Brand green marks today and the primary action; nothing else.
+          Nothing on the board for <span className="pv-today">today</span>. Forest green marks today and the primary action; nothing else.
         </div>
       </div>
       <div className="pv-swatches">

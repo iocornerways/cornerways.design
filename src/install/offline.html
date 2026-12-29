@@ -23,25 +23,28 @@
          from the service worker with no connection, so it can't load the
          design stylesheet or the webfonts. */
       :root {
-        --canvas: #f4f4f3;
+        --canvas: #f6f5f0;
         --surface: #ffffff;
-        --border-soft: #e2e2e0;
-        --ink: #191a19;
-        --muted: #555755;
-        --brand: #1d5b43;
+        --border-soft: #e6ebe7;
+        --ink: #202420;
+        --muted: #647267;
+        --brand: #195640;
+        --cw-logo-mark: #195640;
         --brand-ink: #ffffff;
-        --brand-hover: #164835;
-        --shadow-1: 0 1px 2px rgb(25 26 25 / 0.06);
+        --brand-hover: #124332;
+        --shadow-1: 0 1px 2px rgb(32 36 32 / 0.06);
         color-scheme: light;
       }
       :root[data-theme="dark"] {
-        --canvas: #141514;
-        --surface: #1f201f;
-        --border-soft: #303230;
-        --ink: #eeefee;
-        --muted: #9fa19f;
-        --brand: #2a7558;
-        --brand-hover: #318665;
+        --canvas: #18221e;
+        --surface: #24312b;
+        --border-soft: #33453c;
+        --ink: #f6f5f0;
+        --muted: #a6b8ac;
+        --brand: #8bc5a8;
+        --brand-ink: #18221e;
+        --cw-logo-mark: #8bc5a8;
+        --brand-hover: #a4d5bc;
         --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
         color-scheme: dark;
       }
@@ -50,7 +53,7 @@
         margin: 0;
         background: var(--canvas);
         color: var(--ink);
-        font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
       }
       .wrap {
@@ -70,10 +73,10 @@
         border-radius: 16px;
         box-shadow: var(--shadow-1);
       }
-      .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+      .brand { display: flex; align-items: center; gap: 6px; margin-left: -6px; margin-bottom: 22px; }
       .brand svg { display: block; }
-      .brand span { font-family: "Zilla Slab", Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 600; }
-      h1 { margin: 0 0 8px; font-family: "Zilla Slab", Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; line-height: 1.2; }
+      .brand span { font-family: inherit; font-size: 18px; font-weight: 600; }
+      h1 { margin: 0 0 8px; font-family: inherit; font-size: 24px; font-weight: 600; line-height: 1.2; }
       .lede { margin: 0 0 24px; font-size: 14px; line-height: 1.6; color: var(--muted); }
       button {
         width: 100%;
@@ -96,7 +99,7 @@
     <div class="wrap">
       <main class="card">
         <div class="brand">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 20.5V10.5A5.5 5.5 0 0 1 10.5 5H20.5" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.4" fill="currentColor"/></svg>
+          <svg viewBox="0 0 80 80" width="32" height="32" aria-hidden="true"><path d="M18 63 V33 Q18 17 34 17 H61" fill="none" stroke="var(--cw-logo-mark)" stroke-width="8" stroke-linecap="round"/><circle cx="46" cy="47" r="7.5" fill="var(--cw-logo-mark)"/></svg>
           <span>__CW_APP_NAME__</span>
         </div>
         <h1>You're offline</h1>

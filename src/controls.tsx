@@ -20,7 +20,7 @@ type ButtonAsButton = ButtonBaseProps & ButtonHTMLAttributes<HTMLButtonElement> 
 type ButtonAsLink = ButtonBaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 /**
- * Primary (bottle green, the one main action on a page), secondary (bordered)
+ * Primary (forest green, the one main action on a page), secondary (bordered)
  * or ghost (quiet). Renders an <a> when given an href.
  */
 export function Button(props: ButtonAsButton | ButtonAsLink) {

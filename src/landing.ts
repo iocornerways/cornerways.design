@@ -19,6 +19,7 @@ import fontsCss from "./fonts.css?raw";
 import baseCss from "./base.css?raw";
 import componentsCss from "./components.css?raw";
 import homeCss from "./home.css?raw";
+import { logoSvg, markSvg } from "./brand.ts";
 
 export type { IconNode } from "lucide";
 
@@ -57,9 +58,6 @@ export interface LandingPageOptions {
   footer?: { note?: string; links?: LandingLink[] };
 }
 
-
-const MARK =
-  '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 20.5V10.5A5.5 5.5 0 0 1 10.5 5H20.5" stroke="var(--cw-brand)" stroke-width="4" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.4" fill="currentColor"/></svg>';
 
 /**
  * Only an https link (or http to a local dev server) becomes the Sign in
@@ -149,7 +147,7 @@ function documentStart(page: { app: AppDefinition; hub: string; href: string; da
 <title>${name} — Cornerways</title>
 <meta name="description" content="${escapeHtml(page.description)}" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="${page.dark ? "#141514" : "#f4f4f3"}" />
+<meta name="theme-color" content="${page.dark ? "#18221e" : "#f6f5f0"}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -166,8 +164,8 @@ ${page.css}
   <header class="cw-header">
     <div class="cw-header-left">
       <a class="cw-brand" href="${escapeHtml(page.hub)}" aria-label="Cornerways home">
-        <span class="cw-brand-mark">${MARK}</span>
-        <span class="cw-wordmark">Cornerways</span>
+        ${logoSvg({ label: null })}
+        ${markSvg({ label: null })}
       </a>
       <span class="cw-crumb-sep" aria-hidden="true">/</span>
       <span class="cw-header-app">${name}</span>

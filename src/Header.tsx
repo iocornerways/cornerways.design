@@ -5,7 +5,7 @@ import { Button, Segmented } from "./controls.tsx";
 import { installErrorBuffer } from "./feedback.ts";
 import { FeedbackDialog } from "./FeedbackDialog.tsx";
 import { APP_ICONS, ICON_STROKE } from "./icons.tsx";
-import { Mark } from "./Mark.tsx";
+import { Logo, Mark } from "./Mark.tsx";
 import { THEMES, type Theme } from "./theme.ts";
 import { useMenu } from "./useMenu.ts";
 
@@ -72,10 +72,8 @@ export function Header({ app, actions, account, theme, settingsHref, onSettings,
     <header className="cw-header">
       <div className="cw-header-left">
         <a className="cw-brand" href={hub} aria-label="Cornerways home">
-          <span className="cw-brand-mark">
-            <Mark />
-          </span>
-          <span className="cw-wordmark">Cornerways</span>
+          <Logo />
+          <Mark />
         </a>
         {app && (
           <>

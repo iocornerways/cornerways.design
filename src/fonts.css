@@ -1,12 +1,15 @@
 /* Cornerways fonts.
-   Figtree for UI text, Zilla Slab for the wordmark, page titles and
-   headings. The webfonts themselves are loaded with a <link> in each page's
-   <head> (the href is exported from fonts.ts as GOOGLE_FONTS_HREF), because a
-   remote @import inside bundled CSS can end up below other rules, where
-   browsers ignore it. The fallbacks are real: system-ui and Georgia render
-   before the webfonts arrive and on the kiosk if the network is away. */
+   Inter throughout, as the brand kit sets: the interface, page titles and
+   headings (its optical-size axis gives the display cut at large sizes; the
+   logo's lettering is Inter Display, outlined in the artwork). The two tokens
+   stay separate so headings can still take their own face. The webfont is
+   loaded with a <link> in each page's <head> (the href is exported from
+   fonts.ts as GOOGLE_FONTS_HREF), because a remote @import inside bundled CSS
+   can end up below other rules, where browsers ignore it. The fallback is
+   real: system-ui renders before the webfont arrives and on the kiosk if the
+   network is away. */
 :root {
-  --cw-font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cw-font-display: "Zilla Slab", Georgia, "Times New Roman", serif;
+  --cw-font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cw-font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --cw-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }

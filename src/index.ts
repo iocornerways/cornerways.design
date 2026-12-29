@@ -17,7 +17,7 @@ export type { RecentError } from "./feedback.ts";
 export { Button, Footer, IconButton, Pill, Segmented, SegmentedMulti, Toolbar, ToolbarDivider } from "./controls.tsx";
 export type { SegmentedOption } from "./controls.tsx";
 export { APP_ICONS, ICON_STROKE } from "./icons.tsx";
-export { Mark } from "./Mark.tsx";
+export { Logo, Mark } from "./Mark.tsx";
 export { THEMES } from "./theme.ts";
 export type { Theme } from "./theme.ts";
 export { PageTitle } from "./PageTitle.tsx";

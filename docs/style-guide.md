@@ -1,21 +1,21 @@
 # Cornerways Style Guide
 
-**Current — Rev D, 2026-12-29**
+**Current — Rev E, 2026-12-29**
 
-How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.39.1), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
+How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.40.0), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
 
 > Visual copy: [Claude artifact AEbjBUxc](https://claude.ai/artifact/AEbjBUxcKrJu8ABMRbmraf) (source: `docs/style-guide.html`). Update both when the guide changes.
 
 ## 01 — Principles
 
 - **One product.** Every app wears the same header, controls and footer from the shared shell. Don't copy shell code into an app; bump the package tag instead.
-- **Neutral first.** Canvas and surfaces are plain neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.
+- **Neutral first.** Canvas and surfaces are warm neutrals. Colour is kept for meaning: one brand colour for actions, and each app's accent for its icon and data.
 - **Big and simple on phones.** Controls are 40px tall with room between them. When a layout doesn't shrink well, build a separate phone layout (Calendar's month view) rather than squeeze the desktop one. Split long pages rather than densify them.
 - **Change the look, not the behaviour.** Style work doesn't change what a page does. Note bugs you find; fix them separately.
 
 ## 02 — Layout
 
-The header is always full-bleed: the mark (a bold corner in the brand colour with a dot, the home, inside it) and wordmark on the left (linking to the hub), then `/` and the app name, which opens the app switcher. Page actions and the account menu are on the right. Pages line up with the header's gutter: **24px, or 16px below 640px**.
+The header is always full-bleed: the logo on the left, 40px tall (linking to the hub), then `/` and the app name, which opens the app switcher. Page actions and the account menu are on the right. Pages line up with the header's gutter: **24px, or 16px below 640px**.
 
 | Mode | Width | Apps |
 |---|---|---|
@@ -30,14 +30,14 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 | Toolbar (the row under the header) | 60px |
 | Controls and icon buttons | 40px (icon buttons 40×40) |
 | Radius | 10 for controls, 12–16 for cards, fully round for pills |
-| Breakpoint | 640px; below it the wordmark, account name and footer hide |
+| Breakpoint | 640px; below it the logo becomes the mark alone (32px), and the account name and footer hide |
 
 ## 03 — Colour
 
 | Use | Token | Rule |
 |---|---|---|
-| Canvas, surfaces, borders, text | `--cw-canvas`, `--cw-surface`, `--cw-border`, `--cw-ink`, `--cw-muted` | Plain neutrals with no colour cast, light and dark sets |
-| Brand | `--cw-brand` (bottle green `#1D5B43`; `#2A7558` in dark) | Only for the mark, primary actions, "today" and the active tab. One primary button per page |
+| Canvas, surfaces, borders, text | `--cw-canvas`, `--cw-surface`, `--cw-border`, `--cw-ink`, `--cw-muted` | Warm neutrals from the brand kit, light and dark sets |
+| Brand | `--cw-brand` (forest green `#195640`; light green `#8BC5A8` with dark text in dark) | Only for primary actions, "today" and the active tab. One primary button per page |
 | App accents | `--cw-accent-<app>` | Only for that app's icon and its data (chart lines, calendar categories). Never for chrome |
 | Member colours | From the hub | Owned by the hub and the same in every app; never computed locally |
 
@@ -57,7 +57,8 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 
 ## 04 — Type and icons
 
-- **Figtree** for the interface and **Zilla Slab** for display (page titles, the wordmark). Loaded from Google Fonts by a `<link>` in each page's `<head>` (the href is exported as `GOOGLE_FONTS_HREF`). Never use a CSS `@import url()`: Tailwind drops it.
+- **Inter** throughout: the interface, page titles and headings. Loaded from Google Fonts by a `<link>` in each page's `<head>` (the href is exported as `GOOGLE_FONTS_HREF`). Never use a CSS `@import url()`: Tailwind drops it.
+- **The logo and the mark** are the brand kit's artwork, kept in `brand/` and never redrawn or recoloured. `<Logo>` and `<Mark>` (or `logoSvg()` / `markSvg()` from `@cornerways/design/brand` on the server) draw them inline from `src/brand.ts`, which `npm run build:brand` generates from the kit. They follow the theme: the light files' colours on light, the dark files' on dark, and `variant="white"` on forest green. The box includes the clear space. No tagline. The hub's favicon and install icons are the kit's files; each app keeps its own illustrated icon.
 - **Icons** are lucide at stroke 1.7 (`ICON_STROKE`), 18px in controls and 16–20px elsewhere. `APP_ICONS[key]` is each app's line icon.
 
 ## 05 — Components
@@ -68,7 +69,7 @@ All from `@cornerways/design`. Use these before writing your own.
 |---|---|
 | `<Header>` | Every page. App switcher, page-actions slot, account menu |
 | `<Toolbar>` | The 60px row under the header: children on the left, `end` on the right |
-| `<Button>` | `primary` (bottle green, one per page), `secondary` (bordered, the default), `ghost` (quiet) |
+| `<Button>` | `primary` (forest green, one per page), `secondary` (bordered, the default), `ghost` (quiet) |
 | `<IconButton>` | 40×40; `active` for a toggle that is on |
 | `<Pill>` | A fully rounded filter toggle, with an optional colour dot |
 | `<Segmented>` / `<SegmentedMulti>` | Pick one view / switch several filters on |
@@ -111,4 +112,4 @@ Each app asks for what it needs the first time someone opens it, never in one bi
 3. Deploy the hub first, then the apps.
 
 ---
-cornerways / style-guide / rev D / 2026-12-29
+cornerways / style-guide / rev E / 2026-12-29

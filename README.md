@@ -39,7 +39,7 @@ exported as `GOOGLE_FONTS_HREF`):
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
 ```
 
 That defines every `--cw-*` token. Nothing changes until the app uses them.
@@ -55,7 +55,7 @@ import { Workspace, Reading, APPS, appUrl } from "@cornerways/design";
 | `@cornerways/design` | `src/index.ts` | The client shell: `Header`, controls, layouts, `PageTitle`, `Mark`, `APP_ICONS`, `ICON_STROKE`, `THEMES`, `GOOGLE_FONTS_HREF`, the hooks below, and the app registry (`APPS`, `appUrl`, `hubUrl`, `familyHosts`) |
 | `…/styles.css` | `src/styles.css` | Imports `fonts.css`, `tokens.css`, `base.css` and `components.css`; each is also importable alone |
 | | `src/tokens.css` | Colours (light and dark), per-app accents, sizes, radii, shadows, z-index (`--cw-*`) |
-| | `src/fonts.css`, `src/fonts.ts` | Font-family tokens for Figtree (UI) and Zilla Slab (display), and the Google Fonts href |
+| | `src/fonts.css`, `src/fonts.ts` | Font-family tokens (Inter for the interface and for display), and the Google Fonts href |
 | | `src/base.css` | `.cw-workspace` (and `--flush`, with no padding) and `.cw-reading` layout wrappers |
 | | `src/components.css` | Styles for the header, menus, buttons, pills, segmented controls, toolbar, app chips and footer (`.cw-*`) |
 | | `src/apps.ts`, `src/icons.tsx` | The app list: names, hosts, dev ports, accents, layout mode, and one line icon per app |
@@ -104,7 +104,7 @@ const { theme, setTheme } = useTheme();
 ```
 
 - **Header.** Left: mark + wordmark (to the hub), `/`, the app name. The app name opens the switcher: every app from `APPS` with its icon chip in its accent, the current one ticked, "All apps overview" at the bottom. Right: the `actions` slot, a divider when there are actions, then the account menu with avatar and name, Theme (Light / Dark / Auto), Household, Settings and Log out. When someone is signed in the menu also has **Send feedback**: a dialog (a sheet on a phone) for a bug or an idea, posted to the hub's `POST /api/feedback` with the page, viewport, user agent and the page's last ten errors, for Mission Control's Feedback inbox. Header installs the error buffer (`installErrorBuffer`: uncaught errors, unhandled rejections and `console.error`, kept in sessionStorage across reloads); `feedback={false}` leaves the item out. Below 640px the wordmark, slash and account name hide. `app={null}` gives the hub's header: mark, wordmark and a Household button.
-- **Buttons.** `variant="primary"` is bottle green with white text: one per page. `secondary` (default) is bordered. `ghost` is quiet. All 40px tall, radius 10. `<IconButton>` is 40×40 and takes `active` for a toggle that is on.
+- **Buttons.** `variant="primary"` is forest green with white text (light green with dark text in the dark theme): one per page. `secondary` (default) is bordered. `ghost` is quiet. All 40px tall, radius 10. `<IconButton>` is 40×40 and takes `active` for a toggle that is on.
 - **Pill.** Fully rounded filter toggle, 40px, optional colour `dot`.
 - **Segmented.** Grey track, white active segment; `size="sm"` for inside menus. Options can be `disabled` with a `title`.
 - **Toolbar.** The 60px row under the header, same gutter; children start left, `end` pins right. `<ToolbarDivider />` between groups.

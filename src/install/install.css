@@ -5,14 +5,14 @@
 
 .cw-install {
   --cw-install-surface: var(--cw-surface-raised, #ffffff);
-  --cw-install-ink: var(--cw-ink, #191a19);
-  --cw-install-muted: var(--cw-muted, #555755);
-  --cw-install-border: var(--cw-border, #d9d9d7);
-  --cw-install-accent: var(--cw-brand, #1d5b43);
+  --cw-install-ink: var(--cw-ink, #202420);
+  --cw-install-muted: var(--cw-muted, #647267);
+  --cw-install-border: var(--cw-border, #dde4df);
+  --cw-install-accent: var(--cw-brand, #195640);
   --cw-install-accent-ink: var(--cw-brand-ink, #ffffff);
   --cw-install-radius: var(--cw-radius-card-lg, 16px);
-  --cw-install-shadow: var(--cw-shadow-3, 0 16px 40px rgb(25 26 25 / 0.16));
-  --cw-install-focus: var(--cw-focus-ring, 0 0 0 3px color-mix(in srgb, #1d5b43 30%, transparent));
+  --cw-install-shadow: var(--cw-shadow-3, 0 16px 40px rgb(32 36 32 / 0.16));
+  --cw-install-focus: var(--cw-focus-ring, 0 0 0 3px color-mix(in srgb, #195640 30%, transparent));
 
   position: fixed;
   z-index: 60;

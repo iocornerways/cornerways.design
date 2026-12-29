@@ -384,10 +384,10 @@ export function noAccessPage(c: AuthContext, appName: string): Response {
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(appName)}</title>
 <style>
-  body { font-family: Figtree, system-ui, sans-serif; max-width: 30rem; margin: 18vh auto; padding: 0 1.5rem; line-height: 1.55; color: #191a19; background: #f4f4f3; }
-  @media (prefers-color-scheme: dark) { body { color: #eeefee; background: #141514; } a.button { color: #fff; } }
+  body { font-family: Inter, system-ui, sans-serif; max-width: 30rem; margin: 18vh auto; padding: 0 1.5rem; line-height: 1.55; color: #202420; background: #f6f5f0; }
+  @media (prefers-color-scheme: dark) { body { color: #f6f5f0; background: #18221e; } a.button { color: #fff; } }
   h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
-  a.button { display: inline-block; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 10px; background: #1d5b43; color: #fff; text-decoration: none; font-weight: 600; }
+  a.button { display: inline-block; margin-top: 1rem; padding: .7rem 1.2rem; border-radius: 10px; background: #195640; color: #fff; text-decoration: none; font-weight: 600; }
 </style></head>
 <body><h1>You don't have access to ${escapeHtml(appName)}</h1>
 <p>${escapeHtml(appName)} isn't switched on for you. A household owner can change that on the household page.</p>

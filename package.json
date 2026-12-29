@@ -1,6 +1,6 @@
 {
   "name": "@cornerways/design",
-  "version": "0.40.1",
+  "version": "0.40.0",
   "private": true,
   "description": "The shared Cornerways shell: design tokens, fonts, layout modes, header and controls, used by every *.cornerways.io site.",
   "type": "module",
@@ -20,20 +20,24 @@
     "./first-run": "./src/first-run.ts",
     "./landing": "./src/landing.ts",
     "./tiles": "./src/tiles.ts",
+    "./brand": "./src/brand.ts",
     "./styles.css": "./src/styles.css",
     "./home.css": "./src/home.css",
     "./tokens.css": "./src/tokens.css",
     "./fonts.css": "./src/fonts.css",
     "./base.css": "./src/base.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./brand/*": "./brand/*"
   },
   "files": [
     "src",
+    "brand",
     "README.md"
   ],
   "scripts": {
     "preview": "vite --open /preview-site/",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:brand": "node scripts/build-brand.mjs"
   },
   "peerDependencies": {
     "hono": "^4.8.0",
