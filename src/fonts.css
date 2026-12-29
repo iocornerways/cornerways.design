@@ -1,5 +1,5 @@
 /* Cornerways fonts.
-   Figtree for UI text, Source Serif 4 for the wordmark, page titles and
+   Figtree for UI text, Zilla Slab for the wordmark, page titles and
    headings. The webfonts themselves are loaded with a <link> in each page's
    <head> (the href is exported from fonts.ts as GOOGLE_FONTS_HREF), because a
    remote @import inside bundled CSS can end up below other rules, where
@@ -7,6 +7,6 @@
    before the webfonts arrive and on the kiosk if the network is away. */
 :root {
   --cw-font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --cw-font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cw-font-display: "Zilla Slab", Georgia, "Times New Roman", serif;
   --cw-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }

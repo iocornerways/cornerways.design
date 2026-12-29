@@ -2,7 +2,7 @@
 
 **Current — Rev D, 2026-12-29**
 
-How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.38.0), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
+How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.39.0), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
 
 > Visual copy: [Claude artifact AEbjBUxc](https://claude.ai/artifact/AEbjBUxcKrJu8ABMRbmraf) (source: `docs/style-guide.html`). Update both when the guide changes.
 
@@ -57,7 +57,7 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 
 ## 04 — Type and icons
 
-- **Figtree** for the interface and **Source Serif 4** for display (page titles, the wordmark). Loaded from Google Fonts by a `<link>` in each page's `<head>` (the href is exported as `GOOGLE_FONTS_HREF`). Never use a CSS `@import url()`: Tailwind drops it.
+- **Figtree** for the interface and **Zilla Slab** for display (page titles, the wordmark). Loaded from Google Fonts by a `<link>` in each page's `<head>` (the href is exported as `GOOGLE_FONTS_HREF`). Never use a CSS `@import url()`: Tailwind drops it.
 - **Icons** are lucide at stroke 1.7 (`ICON_STROKE`), 18px in controls and 16–20px elsewhere. `APP_ICONS[key]` is each app's line icon.
 
 ## 05 — Components

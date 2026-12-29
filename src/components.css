@@ -68,9 +68,9 @@
 
 .cw-wordmark {
   font-family: var(--cw-font-display);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1;
 }
 

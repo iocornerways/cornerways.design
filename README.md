@@ -39,7 +39,7 @@ exported as `GOOGLE_FONTS_HREF`):
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet" />
 ```
 
 That defines every `--cw-*` token. Nothing changes until the app uses them.
@@ -55,7 +55,7 @@ import { Workspace, Reading, APPS, appUrl } from "@cornerways/design";
 | `@cornerways/design` | `src/index.ts` | The client shell: `Header`, controls, layouts, `PageTitle`, `Mark`, `APP_ICONS`, `ICON_STROKE`, `THEMES`, `GOOGLE_FONTS_HREF`, the hooks below, and the app registry (`APPS`, `appUrl`, `hubUrl`, `familyHosts`) |
 | `…/styles.css` | `src/styles.css` | Imports `fonts.css`, `tokens.css`, `base.css` and `components.css`; each is also importable alone |
 | | `src/tokens.css` | Colours (light and dark), per-app accents, sizes, radii, shadows, z-index (`--cw-*`) |
-| | `src/fonts.css`, `src/fonts.ts` | Font-family tokens for Figtree (UI) and Source Serif 4 (display), and the Google Fonts href |
+| | `src/fonts.css`, `src/fonts.ts` | Font-family tokens for Figtree (UI) and Zilla Slab (display), and the Google Fonts href |
 | | `src/base.css` | `.cw-workspace` (and `--flush`, with no padding) and `.cw-reading` layout wrappers |
 | | `src/components.css` | Styles for the header, menus, buttons, pills, segmented controls, toolbar, app chips and footer (`.cw-*`) |
 | | `src/apps.ts`, `src/icons.tsx` | The app list: names, hosts, dev ports, accents, layout mode, and one line icon per app |
