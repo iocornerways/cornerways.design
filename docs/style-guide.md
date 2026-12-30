@@ -2,7 +2,7 @@
 
 **Current — Rev E, 2026-12-29**
 
-How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.41.1), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
+How every Cornerways site looks and behaves. The rules are short because the shell is built once, in this package (`@cornerways/design`, v0.41.2), and imported by every app. The [README](../README.md) has the component API, and `npm run preview` shows the components in both themes.
 
 > Visual copy: [Claude artifact AEbjBUxc](https://claude.ai/artifact/AEbjBUxcKrJu8ABMRbmraf) (source: `docs/style-guide.html`). Update both when the guide changes.
 
@@ -58,7 +58,7 @@ Each app's mode is in the `APPS` registry (`src/apps.ts`). The header spans the 
 ## 04 — Type and icons
 
 - **Inter** throughout: the interface, page titles and headings. Loaded from Google Fonts by a `<link>` in each page's `<head>` (the href is exported as `GOOGLE_FONTS_HREF`). Never use a CSS `@import url()`: Tailwind drops it.
-- **The logo and the mark** are the brand kit's artwork, kept in `brand/` and never redrawn or recoloured by hand. `<Logo>` and `<Mark>` (or `logoSvg()` / `markSvg()` from `@cornerways/design/brand` on the server) draw them inline from `src/brand.ts`, which `npm run build:brand` generates from the kit. One adjustment to the kit: in the logo the lettering is 1.35 times the kit's size against the mark, so the name leads the app name beside it; the adjusted files are `brand/lockup-*.svg`. They follow the theme: the light files' colours on light, the dark files' on dark, and `variant="white"` on forest green. The box includes the clear space. No tagline. The hub's favicon and install icons are the kit's files; each app keeps its own illustrated icon.
+- **The logo and the mark** are the brand kit's artwork, kept in `brand/` and never redrawn or recoloured by hand. `<Logo>` and `<Mark>` (or `logoSvg()` / `markSvg()` from `@cornerways/design/brand` on the server) draw them inline from `src/brand.ts`, which `npm run build:brand` generates from the kit. One adjustment to the kit: in the logo the lettering is 1.3 times the kit's size against the mark, so the name leads the app name beside it; the adjusted files are `brand/lockup-*.svg`. They follow the theme: the light files' colours on light, the dark files' on dark, and `variant="white"` on forest green. The box includes the clear space. No tagline. The hub's favicon and install icons are the kit's files; each app keeps its own illustrated icon.
 - **Icons** are lucide at stroke 1.7 (`ICON_STROKE`), 18px in controls and 16–20px elsewhere. `APP_ICONS[key]` is each app's line icon.
 
 ## 05 — Components
