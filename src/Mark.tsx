@@ -19,7 +19,7 @@ export function Mark({ size = 32, variant = "theme", label }: BrandProps & { siz
   return <svg className={cls("cw-mark", variant)} viewBox={MARK_VIEWBOX} width={size} height={size} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} dangerouslySetInnerHTML={{ __html: MARK_INNER }} />;
 }
 
-/** The full Cornerways logo, mark and lettering: the brand kit's artwork (brand/logo-*.svg), unaltered. */
+/** The full Cornerways logo: the brand kit's mark and lettering, with the lettering 1.35× the kit's size against the mark (see scripts/build-brand.mjs). */
 export function Logo({ height = 40, variant = "theme", label }: BrandProps & { height?: number }) {
   return <svg className={cls("cw-logo", variant)} viewBox={LOGO_VIEWBOX} width={+(height * LOGO_RATIO).toFixed(2)} height={height} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} dangerouslySetInnerHTML={{ __html: LOGO_INNER }} />;
 }
