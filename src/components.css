@@ -68,12 +68,8 @@
   display: none;
 }
 
-/* The logo's lettering sits a little below the box's middle. Lifting the logo
-   1px here, and dropping the app name 1px (.cw-app-switcher), puts the two on
-   one baseline. */
-.cw-brand .cw-logo {
-  margin-top: -2px;
-}
+/* The logo's lettering sits a little below the box's middle; the app name is
+   dropped 1px (.cw-app-switcher) to share its baseline. */
 
 .cw-crumb-sep {
   color: var(--cw-border);

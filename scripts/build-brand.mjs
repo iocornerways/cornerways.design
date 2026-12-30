@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => readFileSync(join(root, "brand", name), "utf8").trim();
 
-const LETTERING_SCALE = 1.3;
+const LETTERING_SCALE = 1.2;
 // In the kit's 274×80 logo the lettering starts at x=76 on a baseline of
 // y=51, its capitals are 25.6 units tall and it is 190 wide, with 8 clear on
 // the right.
