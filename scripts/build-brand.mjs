@@ -11,6 +11,9 @@
 //   and the gap to the mark is the kit's. The adjusted logo is also written to
 //   brand/lockup-{light,dark,white}.svg, for places that need a file (emails,
 //   the share image). The kit's own logo-*.svg files stay as supplied.
+// - A second adjustment: the dot (the home) inside the corner takes the
+//   lettering's colour, not the corner's green (Dave, 2026-12-31), in the logo
+//   and in the mark alone. The kit's app icon (white on green) is unchanged.
 // - Checks: the dark and white files must match the light one in everything
 //   but colour, or the build stops.
 // - Run: `npm run build:brand` after the kit changes, then commit src/brand.ts.
@@ -21,7 +24,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => readFileSync(join(root, "brand", name), "utf8").trim();
 
-const LETTERING_SCALE = 1.2;
+const LETTERING_SCALE = 1.15;
 // In the kit's 274×80 logo the lettering starts at x=76 on a baseline of
 // y=51, its capitals are 25.6 units tall and it is 190 wide, with 8 clear on
 // the right.
@@ -64,6 +67,13 @@ for (const kind of ["mark", "logo"]) {
     if (other.inner !== light.inner || other.viewBox !== light.viewBox) throw new Error(`${kind}-${variant}.svg differs from ${kind}-light.svg in more than colour`);
   }
   built[kind] = light;
+}
+
+// The dot takes the lettering's colour.
+for (const kind of ["mark", "logo"]) {
+  const before = built[kind].inner;
+  built[kind].inner = before.replace(/(<circle [^>]*fill=")var\(--cw-logo-mark\)"/, '$1var(--cw-logo-text)"');
+  if (built[kind].inner === before) throw new Error(`${kind}: no dot found to recolour`);
 }
 
 // The logo with the lettering at LETTERING_SCALE.
