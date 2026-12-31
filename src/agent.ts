@@ -108,6 +108,11 @@ export type ToolSpec = {
   inputSchema: ObjectSchema;
   /** True if it never changes anything. Viewers only get read-only tools. */
   readOnly: boolean;
+  /**
+   * True if it removes something, or overwrites it with no way back. The
+   * agent Worker passes this on, so the agent asks the person first.
+   */
+  destructive?: boolean;
 };
 
 export type ToolErrorCode = "invalid" | "not_found" | "forbidden" | "no_access" | "internal";
